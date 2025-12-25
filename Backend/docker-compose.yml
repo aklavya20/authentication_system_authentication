@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  cassandra:
+    image: cassandra:4.1
+    container_name: cassandra
+    ports:
+      - "9042:9042"
+    networks:
+      - backend-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backend
+    ports:
+      - "8080:8080"
+      - "80:80"
+    env_file:
+      - .env
+    depends_on:
+      - cassandra  
+    networks:
+      - backend-net
+
+networks:
+  backend-net:
+    driver: bridge
